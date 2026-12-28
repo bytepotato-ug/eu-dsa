@@ -1,6 +1,6 @@
 {
   "name": "eu-dsa",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Open-source EU Digital Services Act compliance toolkit — Statement of Reasons submission, transparency reports, notice-and-action engine, and appeals handling for Node.js platforms",
   "type": "module",
   "main": "./dist/index.js",
@@ -87,18 +87,18 @@
   },
   "homepage": "https://github.com/bytepotato-ug/eu-dsa#readme",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
-    "zod": "^3.23.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
-    "@vitest/coverage-v8": "^2.1.9",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^8.57.1",
     "typescript": "^5.4.0",
-    "vitest": "^2.0.0"
+    "vitest": "^4.1.12"
   }
 }

@@ -15,7 +15,7 @@ import { AccountType, AutomatedDecision, Category, CategorySpecification, Conten
 const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
 const puidRegex = /^[a-zA-Z0-9\-_]+$/;
 const ean13Regex = /^[0-9]{13}$/;
-const dateField = (label) => z.string({ required_error: `${label} is required` })
+const dateField = (label) => z.string({ error: (issue) => (issue.input === undefined ? `${label} is required` : undefined) })
     .regex(dateRegex, `${label} must be YYYY-MM-DD format`);
 export const sorSubmissionSchema = z.object({
     // Decision fields
@@ -79,7 +79,7 @@ export const sorSubmissionSchema = z.object({
     const hasAccount = !!data.decision_account;
     if (!hasVisibility && !hasMonetary && !hasProvision && !hasAccount) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'At least one of decision_visibility, decision_monetary, decision_provision, or decision_account must be provided',
             path: ['decision_visibility'],
         });
@@ -88,14 +88,14 @@ export const sorSubmissionSchema = z.object({
     if (data.decision_ground === DecisionGround.ILLEGAL_CONTENT) {
         if (!data.illegal_content_legal_ground) {
             ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: 'illegal_content_legal_ground is required when decision_ground is ILLEGAL_CONTENT',
                 path: ['illegal_content_legal_ground'],
             });
         }
         if (!data.illegal_content_explanation) {
             ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: 'illegal_content_explanation is required when decision_ground is ILLEGAL_CONTENT',
                 path: ['illegal_content_explanation'],
             });
@@ -105,14 +105,14 @@ export const sorSubmissionSchema = z.object({
     if (data.decision_ground === DecisionGround.INCOMPATIBLE_CONTENT) {
         if (!data.incompatible_content_ground) {
             ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: 'incompatible_content_ground is required when decision_ground is INCOMPATIBLE_CONTENT',
                 path: ['incompatible_content_ground'],
             });
         }
         if (!data.incompatible_content_explanation) {
             ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: 'incompatible_content_explanation is required when decision_ground is INCOMPATIBLE_CONTENT',
                 path: ['incompatible_content_explanation'],
             });
@@ -121,28 +121,28 @@ export const sorSubmissionSchema = z.object({
     // Rule 4: "Other" free text required when OTHER enum selected
     if (data.decision_visibility?.includes(DecisionVisibility.OTHER) && !data.decision_visibility_other) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'decision_visibility_other is required when DECISION_VISIBILITY_OTHER is selected',
             path: ['decision_visibility_other'],
         });
     }
     if (data.decision_monetary === DecisionMonetary.OTHER && !data.decision_monetary_other) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'decision_monetary_other is required when DECISION_MONETARY_OTHER is selected',
             path: ['decision_monetary_other'],
         });
     }
     if (data.content_type.includes(ContentType.OTHER) && !data.content_type_other) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'content_type_other is required when CONTENT_TYPE_OTHER is selected',
             path: ['content_type_other'],
         });
     }
     if (data.category_specification?.includes(CategorySpecification.OTHER) && !data.category_specification_other) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'category_specification_other is required when KEYWORD_OTHER is selected',
             path: ['category_specification_other'],
         });
@@ -154,14 +154,14 @@ export const sorSubmissionSchema = z.object({
     const applicationDate = new Date(data.application_date);
     if (contentDate < new Date('2000-01-01')) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'content_date must be on or after 2000-01-01',
             path: ['content_date'],
         });
     }
     if (applicationDate < new Date('2020-01-01')) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'application_date must be on or after 2020-01-01',
             path: ['application_date'],
         });
@@ -176,7 +176,7 @@ export const sorSubmissionSchema = z.object({
     for (const field of endDateFields) {
         if (data[field] && data[field] < data.application_date) {
             ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: `${field} must be on or after application_date`,
                 path: [field],
             });

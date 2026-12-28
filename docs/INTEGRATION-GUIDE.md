@@ -96,7 +96,7 @@ export function getDsaClient(): TransparencyDatabaseClient {
       baseUrl: process.env.DSA_EU_API_BASE_URL, // undefined = production EU endpoint
       timeoutMs: 30_000,
       retry: { maxAttempts: 1 }, // Set to 1 if your job queue handles retries
-      userAgent: 'yourplatform/1.0 eu-dsa/1.0.0',
+      userAgent: 'yourplatform/1.0 eu-dsa/2.0.0',
     });
   }
   return client;

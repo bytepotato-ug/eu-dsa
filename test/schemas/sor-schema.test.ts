@@ -22,6 +22,15 @@ function validPayload(overrides = {}) {
 }
 
 describe('sorSubmissionSchema', () => {
+  it('names a missing date field and its format (zod 4)', () => {
+    const messages = (over: object) => {
+      const r = sorSubmissionSchema.safeParse(validPayload(over));
+      return r.success ? [] : r.error.issues.map((i) => i.message);
+    };
+    expect(messages({ content_date: undefined })).toContain('content_date is required');
+    expect(messages({ content_date: '15.06.2024' })).toContain('content_date must be YYYY-MM-DD format');
+  });
+
   describe('valid payloads', () => {
     it('accepts a minimal valid SoR with illegal content ground', () => {
       const result = sorSubmissionSchema.safeParse(validPayload());
