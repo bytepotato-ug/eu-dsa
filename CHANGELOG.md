@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-28
+
+### Security
+- zod 3 replaced by zod 4.6.7 (GHSA-mrhx-c7xc-m3w5, memory exhaustion on oversized arrays)
+- Development tooling raised (vitest 4, typescript-eslint 8); `npm audit` reports no open advisories
+
+### Changed
+- **Breaking:** exported schemas are zod 4 schemas. Validation accepts and rejects the same input as 1.0.0; an invalid value can now list more than one issue
+- **Breaking:** Node.js 20 or newer (18 is end of life)
+
 ## [1.0.0] - 2026-03-03
 
 ### Added

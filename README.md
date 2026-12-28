@@ -20,7 +20,7 @@ The EU Digital Services Act has been fully enforceable since February 2024. Ever
 npm install eu-dsa
 ```
 
-Requires Node.js 18+. TypeScript-first with full type safety. ESM-only.
+Requires Node.js 20+. TypeScript-first with full type safety. ESM-only.
 
 ## Quick Start: Submit a Statement of Reasons
 
